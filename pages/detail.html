@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Realisasi — Monitoring Realisasi Anggaran</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Monitoring Anggaran</span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li><a href="kegiatan.html" class="nav-link active">Data Kegiatan</a></li>
+          <li><a href="laporan.html" class="nav-link">Laporan</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-logout">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle">☰</button>
+        <h1 class="topbar-title">Detail Realisasi</h1>
+        <div class="topbar-actions">
+          <div class="user-profile">
+            <span class="user-avatar">AD</span>
+            <span class="user-name">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        
+        <section class="detail-header">
+          <a href="kegiatan.html" class="btn-back">&larr; Kembali ke Data Kegiatan</a>
+          <h1 id="detailNamaKegiatan">Nama Kegiatan...</h1>
+          <p class="text-muted">Kode: <span id="detailKodeKegiatan" class="font-mono">KGT-XXX</span> &bull; <span id="detailStatusBadge" class="badge">Memuat...</span></p>
+        </section>
+
+        <section class="stat-grid">
+          <article class="stat-card">
+            <p class="stat-label">Total Pagu</p>
+            <h3 id="detailPagu" class="stat-value text-currency">Rp 0</h3>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Total Realisasi</p>
+            <h3 id="detailRealisasi" class="stat-value text-currency">Rp 0</h3>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Sisa Anggaran</p>
+            <h3 id="detailSisa" class="stat-value text-currency">Rp 0</h3>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Persentase</p>
+            <h3 id="detailPersentase" class="stat-value">0%</h3>
+          </article>
+        </section>
+
+        <section class="chart-grid">
+          <article class="panel">
+            <header class="panel-header">
+              <h2 class="panel-title">Capaian Realisasi</h2>
+              <p class="panel-subtitle">Progres penyerapan anggaran terhadap pagu tahunan</p>
+            </header>
+            <div>
+              <div class="progress-container">
+                <div id="detailProgressBar" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <p id="detailProgressLabel" class="text-sm text-muted mt-sm">0% dari pagu telah terserap</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <header class="panel-header">
+              <h2 class="panel-title">Perbandingan Pagu vs Realisasi</h2>
+              <p class="panel-subtitle">Nilai pagu dan total realisasi</p>
+            </header>
+            <div class="chart-container" style="height: 200px;">
+              <canvas id="chartDetail"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <header class="panel-header">
+            <h2 class="panel-title">Sub-Kegiatan Terkait</h2>
+          </header>
+          <ul id="detailSubKegiatanList" class="summary-list">
+            <li class="summary-empty">Memuat data...</li>
+          </ul>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/calculation.js"></script>
+  <script src="../js/detail.js"></script>
+</body>
+</html>

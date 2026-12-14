@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard Monitoring Realisasi Anggaran - Prototipe Sistem Informasi Pemerintahan">
+  <title>Dashboard — Monitoring Realisasi Anggaran</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Monitoring Anggaran</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu aplikasi">
+        <ul>
+          <li>
+            <a href="dashboard.html" class="nav-link active" aria-current="page">
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="kegiatan.html" class="nav-link">
+              Data Kegiatan
+            </a>
+          </li>
+          <li>
+            <a href="laporan.html" class="nav-link">
+              Laporan
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-logout" type="button">
+          Keluar
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <h1 class="topbar-title">Ringkasan Dashboard</h1>
+
+        <div class="topbar-actions">
+          <div class="filter-group">
+            <label for="filterBulan" class="filter-label">Periode</label>
+            <select id="filterBulan" class="filter-select" aria-label="Filter periode bulan">
+              <option value="Januari">Januari</option>
+              <option value="Februari">Februari</option>
+              <option value="Maret">Maret</option>
+            </select>
+          </div>
+
+          <div class="user-profile" aria-label="Profil pengguna: Admin">
+            <span class="user-avatar" aria-hidden="true">AD</span>
+            <span class="user-name">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <section class="stat-grid" aria-label="Ringkasan statistik anggaran">
+
+          <article class="stat-card">
+            <p class="stat-label">Total Pagu</p>
+            <h3 id="totalPagu" class="stat-value text-currency">Rp 0</h3>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-label">Total Realisasi</p>
+            <h3 id="totalRealisasi" class="stat-value text-currency">Rp 0</h3>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-label">Sisa Anggaran</p>
+            <h3 id="sisaAnggaran" class="stat-value text-currency">Rp 0</h3>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-label">Persentase Realisasi</p>
+            <h3 id="persentaseRealisasi" class="stat-value">0%</h3>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-label">Jumlah Kegiatan</p>
+            <h3 id="jumlahKegiatan" class="stat-value">0</h3>
+          </article>
+
+        </section>
+
+        <section class="chart-grid" aria-label="Visualisasi data anggaran">
+
+          <article class="panel chart-panel">
+            <header class="panel-header">
+              <h2 class="panel-title">Realisasi per Kegiatan</h2>
+              <p class="panel-subtitle">Perbandingan pagu dan realisasi bulan berjalan</p>
+            </header>
+            <div class="chart-container">
+              <canvas id="chartBar" aria-label="Grafik batang realisasi per kegiatan" role="img"></canvas>
+            </div>
+          </article>
+
+          <article class="panel chart-panel">
+            <header class="panel-header">
+              <h2 class="panel-title">Distribusi Status</h2>
+              <p class="panel-subtitle">Proporsi kegiatan berdasarkan capaian realisasi</p>
+            </header>
+            <div class="chart-container">
+              <canvas id="chartDonut" aria-label="Grafik donat distribusi status realisasi" role="img"></canvas>
+            </div>
+          </article>
+
+        </section>
+
+        <section class="panel summary-panel" aria-labelledby="ringkasan-heading">
+          <header class="panel-header">
+            <h2 id="ringkasan-heading" class="panel-title">Ringkasan Kegiatan</h2>
+            <p class="panel-subtitle">Kegiatan dengan realisasi tertinggi dan terendah</p>
+          </header>
+
+          <ul id="ringkasanKegiatan" class="summary-list" aria-live="polite">
+            <li class="summary-empty">Memuat data kegiatan…</li>
+          </ul>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/dashboard.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laporan Ringkasan Realisasi Anggaran — Monitoring Realisasi Anggaran">
+  <title>Laporan Ringkasan — Monitoring Realisasi Anggaran</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/laporan.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar no-print" id="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Monitoring Anggaran</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu aplikasi">
+        <ul>
+          <li>
+            <a href="dashboard.html" class="nav-link">
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="kegiatan.html" class="nav-link">
+              Data Kegiatan
+            </a>
+          </li>
+          <li>
+            <a href="laporan.html" class="nav-link active" aria-current="page">
+              Laporan
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-logout" type="button">
+          Keluar
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar no-print">
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <h1 class="topbar-title">Laporan Ringkasan</h1>
+
+        <div class="topbar-actions">
+          <div class="user-profile" aria-label="Profil pengguna: Admin">
+            <span class="user-avatar" aria-hidden="true">AD</span>
+            <span class="user-name">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <div class="report-actions no-print">
+          <div class="filter-group">
+            <label for="filterBulanLaporan" class="filter-label">Periode</label>
+            <select
+              id="filterBulanLaporan"
+              class="filter-select"
+              aria-label="Pilih periode bulan laporan"
+            >
+              <option value="Januari">Januari</option>
+              <option value="Februari">Februari</option>
+              <option value="Maret">Maret</option>
+            </select>
+          </div>
+
+          <div class="report-action-buttons">
+            <button id="btnPrint" type="button" class="btn-primary btn-with-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Cetak Laporan</span>
+            </button>
+
+            <button id="btnExportPdf" type="button" class="btn-secondary btn-with-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Ekspor PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="report-paper" id="reportContainer">
+
+          <header class="report-header">
+            <h1 class="report-title">Laporan Monitoring Realisasi Anggaran</h1>
+            <p class="report-subtitle">Unit Kerja Pemerintahan (Simulasi Prototipe)</p>
+            <p class="report-period">
+              Periode: <span id="reportPeriodeText">Januari 2026</span>
+            </p>
+            <hr class="report-divider">
+          </header>
+
+          <section class="report-stats" aria-label="Ringkasan statistik laporan">
+            <div class="report-stat-item">
+              <p class="report-stat-label">Total Pagu</p>
+              <p id="reportTotalPagu" class="report-stat-value font-mono">Rp 0</p>
+            </div>
+            <div class="report-stat-item">
+              <p class="report-stat-label">Total Realisasi</p>
+              <p id="reportTotalRealisasi" class="report-stat-value font-mono">Rp 0</p>
+            </div>
+            <div class="report-stat-item">
+              <p class="report-stat-label">Sisa Anggaran</p>
+              <p id="reportTotalSisa" class="report-stat-value font-mono">Rp 0</p>
+            </div>
+            <div class="report-stat-item">
+              <p class="report-stat-label">Persentase Realisasi</p>
+              <p id="reportPersentase" class="report-stat-value font-mono">0%</p>
+            </div>
+          </section>
+
+          <section aria-label="Tabel rincian laporan">
+            <table class="data-table report-table">
+              <thead>
+                <tr>
+                  <th class="text-center" scope="col">No.</th>
+                  <th scope="col">Kode</th>
+                  <th scope="col">Nama Kegiatan</th>
+                  <th class="text-right" scope="col">Pagu (Rp)</th>
+                  <th class="text-right" scope="col">Realisasi (Rp)</th>
+                  <th class="text-right" scope="col">Sisa (Rp)</th>
+                  <th class="text-right" scope="col">%</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody">
+                <tr>
+                  <td colspan="7" class="text-center">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <footer class="report-footer">
+            <p>
+              Laporan ini dihasilkan secara otomatis oleh sistem prototipe.
+              Seluruh data yang disajikan adalah data simulasi (dummy) dan
+              bukan merupakan data resmi instansi.
+            </p>
+          </footer>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/calculation.js"></script>
+  <script src="../js/laporan.js"></script>
+
+</body>
+</html>

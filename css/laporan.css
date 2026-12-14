@@ -1,0 +1,141 @@
+@page {
+  size: A4;
+  margin: 16mm;
+}
+
+.report-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.report-action-buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.report-paper {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 56px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.report-header {
+  text-align: center;
+}
+
+.report-title {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.report-subtitle {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+.report-period {
+  margin-top: var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.report-divider {
+  margin: var(--space-5) 0 0;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 28px 0;
+}
+
+.report-stat-item {
+  padding: 14px var(--space-4);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.report-stat-label {
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.report-stat-value.font-mono {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.report-table {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.report-table tbody tr:hover td {
+  background: transparent;
+}
+
+.report-footer {
+  margin-top: 28px;
+  padding-top: var(--space-4);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .app-layout {
+    display: block;
+    min-width: 0;
+  }
+
+  .dashboard-content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .report-paper {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .report-paper,
+  .report-paper * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .report-stat-item,
+  .data-table tr {
+    break-inside: avoid;
+  }
+}
